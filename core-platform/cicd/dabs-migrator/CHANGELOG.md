@@ -6,6 +6,16 @@ Entries are reverse-chronological. Each entry: date, what changed, **why** (with
 
 ---
 
+## 2026-12-04: requirements.txt installs the current Databricks CLI
+
+**Change:** `templates/requirements.txt.tmpl` pins `databricks>=1.23` instead of `databricks-cli>=0.18`; `SKILL.md` step 6 says so.
+
+**Why:** `databricks-cli` on PyPI is the legacy Python CLI (0.18, unmaintained) and has no `bundle` commands. The generated README runs `pip install -r requirements.txt` and then `databricks bundle validate -t dev`, so the venv's legacy `databricks` shadowed any installed current CLI and the command failed. The current CLI is published on PyPI as `databricks` (1.23 and newer). The `>=1.23` floor keeps resolvers away from the unrelated 2018 `databricks` 0.1/0.2 placeholders. The package ships only the CLI binary, so it does not conflict with `databricks-sdk`.
+
+**Where:** `templates/requirements.txt.tmpl`, `SKILL.md` (Workflow step 6), this entry.
+
+---
+
 ## 2026-10-28: Per-target environment values; CI no longer overrides catalog/schema (#108, #116)
 
 **Change:**

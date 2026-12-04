@@ -1,7 +1,7 @@
 # Local development + test dependencies only.
 # Runtime cluster libraries belong in the bundle's `environments` / `libraries` blocks.
 
-databricks-cli>=0.18
+databricks>=1.23  # Databricks CLI; the legacy databricks-cli 0.18 has no bundle commands
 databricks-sdk>=0.20
 pytest>=7
 pytest-mock>=3
