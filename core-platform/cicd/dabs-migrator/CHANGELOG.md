@@ -12,6 +12,10 @@ Entries are reverse-chronological. Each entry: date, what changed, **why** (with
 
 **Why:** `databricks-cli` on PyPI is the legacy Python CLI (0.18, unmaintained) and has no `bundle` commands. The generated README runs `pip install -r requirements.txt` and then `databricks bundle validate -t dev`, so the venv's legacy `databricks` shadowed any installed current CLI and the command failed. The current CLI is published on PyPI as `databricks` (1.23 and newer). The `>=1.23` floor keeps resolvers away from the unrelated 2018 `databricks` 0.1/0.2 placeholders. The package ships only the CLI binary, so it does not conflict with `databricks-sdk`.
 
+**Existing venvs:** a venv that already has `databricks-cli` gets both packages, and both install a `databricks` command. Run `pip uninstall -y databricks-cli` before `pip install -r requirements.txt`, or recreate the venv. Uninstalling the legacy package afterwards deletes the new binary.
+
+**Platforms:** `databricks` ships wheels only (macOS 13+, Linux x86_64/aarch64 glibc and musl, Windows amd64/arm64). On other platforms `pip install -r requirements.txt` fails. Install the CLI another way and drop that line locally.
+
 **Where:** `templates/requirements.txt.tmpl`, `SKILL.md` (Workflow step 6), this entry.
 
 ---
